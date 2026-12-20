@@ -326,6 +326,16 @@ span {
     .service {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .Apropos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .ap-text {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 700px) {
@@ -334,8 +344,20 @@ span {
     }
 
     .header {
+        position: relative;
+        left: auto;
+        width: 100%;
         min-height: 72px;
         flex-wrap: wrap;
+    }
+
+    #bloc1 {
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 72px;
+        border-bottom: 2px solid #ad7515;
+        background: rgba(52, 38, 25, 0.94);
     }
 
     #bloc1 .brand img {
@@ -413,12 +435,14 @@ span {
     }
 
     #bloc2 {
-        min-height: 620px;
-        padding: 40px 0 0;
+        min-height: 0;
+        padding: 32px 0 0;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     #bloc2 > .container {
-        padding: 60px 0 240px;
+        padding: 20px 0 40px;
     }
 
     #bloc2 h1 {
@@ -426,7 +450,8 @@ span {
     }
 
     .quick-info {
-        grid-template-columns: 1fr;
+        position: static;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .quick-info-card {
@@ -439,6 +464,7 @@ span {
     }
 
     .Apropos {
+        display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 24px;
@@ -453,6 +479,24 @@ span {
     #bloc4 {
         padding: 40px 0 48px;
     }
+
+    .contenu {
+        padding: clamp(20px, 5vw, 32px);
+    }
+
+    .card a {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .testimonial-quote {
+        padding: 0 8px;
+    }
+
+    #img1:hover,
+    #img2:hover {
+        transform: none;
+    }
 }
 #bloc4 {
     min-height: 320px;
@@ -463,12 +507,28 @@ span {
     color: #46343400;
 }
 @media (max-width: 480px) {
+    .container {
+        width: 90%;
+    }
+
     .service {
         grid-template-columns: 1fr;
     }
 
     .card img {
         height: 210px;
+    }
+
+    .quick-info-card {
+        gap: 12px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .testimonial-button {
+        max-width: 100%;
+        padding: 12px 16px;
+        font-size: 0.8rem;
     }
 }
 .carte {

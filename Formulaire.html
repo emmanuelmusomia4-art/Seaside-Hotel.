@@ -21,7 +21,6 @@
         }
 
         body {
-            min-width: 320px;
             min-height: 100vh;
             margin: 0;
             color: var(--ink);
@@ -199,6 +198,7 @@
         .booking-field input,
         .booking-field select,
         .booking-field textarea {
+            min-width: 0;
             width: 100%;
             min-height: 46px;
             padding: 10px 12px;
@@ -247,7 +247,7 @@
             font-size: 0.9rem;
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 900px) {
             .booking-main {
                 margin: 32px auto;
             }
@@ -265,7 +265,7 @@
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 540px) {
             .booking-form {
                 grid-template-columns: 1fr;
             }

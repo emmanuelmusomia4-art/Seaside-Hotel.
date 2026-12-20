@@ -17,7 +17,6 @@
         }
 
         body {
-            min-width: 320px;
             margin: 0;
             color: var(--ink);
             background: var(--paper);
@@ -384,7 +383,17 @@
             }
 
             .photo-pair img {
-                height: 230px;
+                height: 210px;
+                border-radius: 72px 72px 8px 8px;
+            }
+
+            .photo-pair {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .photo-pair img:last-child {
+                margin-top: 0;
+                border-radius: 8px 8px 72px 72px;
             }
 
             .experience img {
