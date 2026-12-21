@@ -109,7 +109,7 @@
             line-height: 1.12;
         }
 
-        .booking-intro > div > p:last-child {
+        .booking-description {
             max-width: 38ch;
             margin: 0;
             color: #f2e8d9;
@@ -132,6 +132,84 @@
             font-size: 0.75rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+        }
+
+        .room-details {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 30px 0 24px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            list-style: none;
+        }
+
+        .room-details li {
+            min-width: 0;
+        }
+
+        .room-details strong,
+        .room-details span {
+            display: block;
+        }
+
+        .room-details strong {
+            color: #ffd28b;
+            font-size: 0.92rem;
+        }
+
+        .room-details span {
+            color: #f2e8d9;
+            font-size: 0.78rem;
+        }
+
+        .room-section-title {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .amenities li {
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            color: #f2e8d9;
+            font-size: 0.78rem;
+        }
+
+        .room-price {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 22px 0 0;
+        }
+
+        .room-price small {
+            color: #f2e8d9;
+        }
+
+        .room-price strong {
+            color: #ffd28b;
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+        }
+
+        .room-price strong .price-unit {
+            color: #f2e8d9;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
         }
 
         .booking-form-wrap {
@@ -266,6 +344,10 @@
         }
 
         @media (max-width: 540px) {
+            .room-details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .booking-form {
                 grid-template-columns: 1fr;
             }
@@ -292,8 +374,24 @@
             <section class="booking-intro" aria-labelledby="booking-title">
                 <div>
                     <p class="booking-eyebrow">Seaside Hotel</p>
-                    <h1 id="booking-title">Préparez votre séjour.</h1>
-                    <p>Choisissez vos dates et votre chambre. Nous serons ravis de vous accueillir.</p>
+                    <h1 id="booking-title">Chambre standard</h1>
+                    <p class="booking-description">Choisissez vos dates et votre chambre. Nous serons ravis de vous accueillir.</p>
+                    <ul class="room-details" aria-label="Caractéristiques de la chambre">
+                        <li><strong>2 personnes</strong><span>Capacité</span></li>
+                        <li><strong>Confort essentiel</strong><span>Confort</span></li>
+                        <li><strong>Lit queen-size</strong><span>Couchage</span></li>
+                    </ul>
+                    <h2 class="room-section-title">Équipements</h2>
+                    <ul class="amenities" aria-label="Équipements inclus">
+                        <li>Wi-Fi gratuit</li>
+                        <li>Climatisation</li>
+                        <li>Repas complet</li>
+                        <li>Salle de bain privée</li>
+                    </ul>
+                    <p class="room-price">
+                        <small>À partir de</small>
+                        <strong><span id="room-nightly-price" aria-live="polite">45 $</span> <span class="price-unit">/ nuit</span></strong>
+                    </p>
                 </div>
                 <ul class="booking-details">
                     <li><strong>Besoin d’aide ?</strong>+243 998 339 948</li>
@@ -302,12 +400,17 @@
 
             <section class="booking-form-wrap" aria-labelledby="booking-form-title">
                 <h2 id="booking-form-title">Votre réservation</h2>
-                <p class="booking-form-note">Renseignez les informations de votre séjour.</p>
+                <p class="booking-form-note">Le tarif est de 45 $ pour 2 voyageurs et s’ajuste selon le nombre choisi (par nuit).</p>
 
                 <form class="booking-form" id="booking-form">
-                    <div class="booking-field booking-field--wide">
-                        <label for="guest-name">Nom complet</label>
-                        <input id="guest-name" name="guest-name" type="text" autocomplete="name" required>
+                    <div class="booking-field">
+                        <label for="guest-surname">Nom</label>
+                        <input id="guest-surname" name="guest-surname" type="text" autocomplete="family-name" required>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="guest-first-name">Prénom</label>
+                        <input id="guest-first-name" name="guest-first-name" type="text" autocomplete="given-name" required>
                     </div>
 
                     <div class="booking-field">
@@ -341,8 +444,8 @@
                     </div>
 
                     <div class="booking-field">
-                        <span class="booking-static-label">CHAMBRE STANDARD.</span>
-                        <p class="booking-room-value">Chambre standard. <span>— 45 $ / nuit</span></p>
+                        <span class="booking-static-label">CHAMBRE SÉLECTIONNÉE</span>
+                        <p class="booking-room-value">Chambre standard <span>— <span id="booking-nightly-price" aria-live="polite">45 $</span> / nuit</span></p>
                         <input type="hidden" name="room-type" value="standard">
                     </div>
 
@@ -351,7 +454,7 @@
                         <textarea id="requests" name="requests" rows="3"></textarea>
                     </div>
 
-                    <button class="booking-submit" type="submit">Valider ma réservation</button>
+                    <button class="booking-submit" type="submit">Envoyer ma demande</button>
                     <p class="booking-status" id="booking-status" role="status" hidden></p>
                 </form>
             </section>
@@ -363,6 +466,24 @@
         const checkOut = document.getElementById("check-out");
         const form = document.getElementById("booking-form");
         const status = document.getElementById("booking-status");
+        const guests = document.getElementById("guests");
+        const roomNightlyPrice = document.getElementById("room-nightly-price");
+        const bookingNightlyPrice = document.getElementById("booking-nightly-price");
+
+        function updateNightlyPrice() {
+            const guestCount = Number(guests.value);
+            const nightlyPrice = 45 * guestCount / 2;
+            const formattedPrice = new Intl.NumberFormat("fr-FR", {
+                minimumFractionDigits: Number.isInteger(nightlyPrice) ? 0 : 2,
+                maximumFractionDigits: 2
+            }).format(nightlyPrice) + " $";
+
+            roomNightlyPrice.textContent = formattedPrice;
+            bookingNightlyPrice.textContent = formattedPrice;
+        }
+
+        guests.addEventListener("change", updateNightlyPrice);
+        updateNightlyPrice();
 
         function nextDate(dateValue) {
             const date = new Date(dateValue + "T12:00:00");
@@ -388,7 +509,7 @@
         form.addEventListener("submit", function (event) {
             event.preventDefault();
             status.hidden = false;
-            status.textContent = "Votre chambre a été réservée avec succès !";
+            status.textContent = "Votre demande est prête. L’hôtel vous contactera pour confirmer la disponibilité.";
         });
     </script>
 </body>
